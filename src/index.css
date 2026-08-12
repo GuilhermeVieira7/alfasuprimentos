@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", "Archivo Expanded", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --color-alfa-blue: #0f2e82;
+  --color-alfa-blue-deep: #0a2263;
+  --color-alfa-blue-soft: #3457b2;
+  --color-alfa-orange: #ea681b;
+  --color-alfa-orange-soft: #f2895a;
+  --color-alfa-paper: #f7f8fa;
+  --color-alfa-paper-dim: #eef0f4;
+  --color-alfa-ink: #1a1d22;
+  --color-alfa-ink-soft: #4a4f5a;
+  --color-alfa-line: #d9dce3;
+
+  --animate-marquee: marquee 32s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: var(--color-alfa-paper);
+  color: var(--color-alfa-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-alfa-orange);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-alfa-orange);
+  outline-offset: 3px;
+}
